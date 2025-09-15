@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Generator</title>
+
+    <style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+  }
+
+  .head {
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  h1 {
+    color: #333;
+  }
+
+  main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  form {
+    background: #fff;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    width: 350px;
+  }
+
+  label {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #444;
+  }
+
+  input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border 0.3s;
+  }
+
+  input:focus {
+    border-color: #007bff;
+  }
+
+  button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+  }
+
+  #otpBox {
+    display: none;
+    margin-top: 20px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-left: 4px solid #007bff;
+    font-weight: bold;
+    color: #333;
+    width: 350px;
+    border-radius: 5px;
+  }
+
+  #message {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    border-radius: 5px;
+    width: 350px;
+    display: none;
+  }
+
+ 
+  .success {
+    color: green;
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+  }
+
+  .error {
+    color: red;
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+  }
+</style>
+
+
+    
+</head>
+<body>
+
+    <div class="head">
+        <h1>RANDOM OTP GENERATOR</h1>
+    </div>
+
+    <main>
+        <form id="formotp">
+
+            <label for="name">NAME:</label>
+            <input type="text"  id="name" placeholder="Enter your name">
+            <br><br>
+            <label for="email">EMAIL:</label>
+            <input type="email" id="email" placeholder="example@google.com">
+            <br><br>
+            <label for="cont">CONTACT:</label>
+            <input type="text"  id="cont" placeholder="Enter Your Number">
+            <br><br>
+
+            <span>
+                <label for="otp">OTP :</label>
+                <input type="number"  id="enterotp" placeholder="Enter OTP you received">
+                <button type="button" id="getotp"> GET OTP </button>
+            </span>
+
+            <div style="margin-top:14px;">
+            <button type="submit">SUBMIT</button>
+            </div>
+
+        </form>
+        <br><br><br>
+
+         <div id="otpBox">Your OTP is: <span id="otpValue"></span></div>
+
+         <div id="message" role="alert"></div>
+
+    </main>
+
+
+    <script>
+
+         let generatedOtp = null;
+
+         const getOtpBtn = document.getElementById('getotp');
+         const otpBox = document.getElementById('otpBox');
+         const otpValueSpan = document.getElementById('otpValue');
+         const form = document.getElementById('formotp');
+         const msgDiv = document.getElementById('message');
+
+         function showMessage(text, type){
+         msgDiv.textContent = text;
+         msgDiv.className = ''; 
+         msgDiv.classList.add(type === 'success' ? 'success' : 'error');
+         msgDiv.style.display = 'block';
+    }
+
+
+         function generateotp() {
+         generatedOtp = Math.floor(1000+ Math.random() * 9000);
+         otpValueSpan.textContent = generatedOtp;
+         otpBox.style.display = 'block';
+
+         }
+
+         getOtpBtn.addEventListener('click', function(){
+            generateotp();
+         });
+
+         form.addEventListener('submit', function(e){
+            e.preventDefault();
+
+         let name = document.getElementById('name').value.trim();
+         let email = document.getElementById('email').value.trim();
+         let contact = document.getElementById('cont').value.trim();
+         let userOtpRaw = document.getElementById('enterotp').value.trim();
+
+         if(name === ''){
+         showMessage('Please enter your name.', 'error');
+         return;
+         }
+
+         if(email === '' || !/^\S+@\S+\.\S+$/.test(email)){
+         showMessage('Please enter a valid email address.', 'error');
+         return;
+          }
+
+         if(!/^\d{10}$/.test(contact)){
+         showMessage('Please enter a valid 10-digit contact number.', 'error');
+         return;
+         }
+
+         if(generatedOtp === null){
+         showMessage('OTP has not been generated yet. Click "GET OTP" first.', 'error');
+         return;
+         }
+
+         if(userOtpRaw === ''){
+         showMessage('Please enter the OTP you received.', 'error');
+         return;
+         }
+
+         const userotp = Number(userOtpRaw);
+         if(userotp === generatedOtp) {
+            showMessage('success! OTP is matched', 'success');
+         }
+         else {
+         showMessage(' OTP mismatch. Please try again.', 'error');
+         }
+
+         });
+
+    </script>
+
+    
+    
+</body>
+</html>
